@@ -47,11 +47,11 @@
   // 3 (4.11.1): leaving now deletes your account, and sharing stops while
   // notifications are off; both change what someone is agreeing to.
   const TERMS_VERSION = 3;
-  const TERMS_DATE = '9 October 2026';        // matches landing/terms
+  const TERMS_DATE = '9 October 2026';        // landing/terms' date; cli/test.mjs checks
   // Tracked separately because the two documents move independently — v14
   // changed only the privacy policy, and showing one date for both on the
   // very screen asking people to agree again would be its own small lie.
-  const PRIVACY_DATE = '17 October 2026';     // matches landing/privacy
+  const PRIVACY_DATE = '19 November 2026';    // landing/privacy's date; cli/test.mjs checks
   const TERMS_URL = 'https://get.roamkeep.app/terms';
   const PRIVACY_URL = 'https://get.roamkeep.app/privacy';
   const TERMS_STORE_KEY = 'rk_terms';

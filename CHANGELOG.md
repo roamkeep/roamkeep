@@ -7,6 +7,18 @@ the app says so, and an owner updates it from **Settings → Family server**.
 An older server keeps working; it just goes without the new features that
 need it.
 
+## 5.0.0
+
+The first production release: from this version, anyone can install
+Roamkeep from Google Play. Everything listed below it reached testers
+first. No server update is needed.
+
+- **The app gives the right date for the Privacy Policy.** The consent
+  screen and Settings said it was last updated on 17 October 2026, but it
+  changed in November, most recently on 19 November 2026. They now give
+  that date, and a release can no longer go out giving a different date
+  from the published policy.
+
 ## 4.13.2 (in testing)
 
 No server update is needed.

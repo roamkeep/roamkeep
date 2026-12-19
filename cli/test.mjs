@@ -1321,6 +1321,35 @@ console.log('\nandroid: no hardware requirement narrows who can install');
     /<uses-feature\s+android:name="android\.hardware\.screen\.portrait"\s+android:required="false"\s*\/>/.test(manifest));
 }
 
+console.log('\napp: the policy dates it shows are the published ones');
+// The consent sheet and Settings say when the Terms of Use and the Privacy
+// Policy were last updated, and every acceptance records both dates. They
+// come from TERMS_DATE and PRIVACY_DATE, and until this check only a comment
+// tied those to the pages: the privacy page moved to 11, 12 and then 19
+// November while 4.13.0 to 4.13.2 went on saying 17 October. A page's date
+// now changes in app.js in the same commit, or this fails, and the release
+// build runs it, so no release can ship the drift again.
+{
+  const app = fs.readFileSync(path.join(REPO, 'app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
+  const constant = (name) => (app.match(new RegExp(`const ${name} = '([^']*)'`)) || [])[1];
+  const pageDates = (rel) => [...fs.readFileSync(path.join(REPO, rel), 'utf8')
+    .matchAll(/last updated\s+(\d{1,2} [A-Z][a-z]+ \d{4})/gi)].map((m) => m[1]);
+  for (const [name, rel] of [['TERMS_DATE', 'landing/terms/index.html'],
+                             ['PRIVACY_DATE', 'landing/privacy/index.html']]) {
+    const dates = pageDates(rel);
+    check(`${rel} states one "last updated" date`, dates.length === 1, `(found: ${dates.join(', ') || 'none'})`);
+    check(`app.js ${name} is ${rel}'s date`, constant(name) === dates[0],
+      `(app.js says ${constant(name)}, the page says ${dates[0]})`);
+  }
+  // Both screens fill these from the constants as they open, so a date
+  // written into the markup is a second copy that can only go stale (all
+  // four said 9 October). Left empty, the constants are the one copy.
+  for (const id of ['terms-date', 'privacy-date', 'set-terms-date', 'set-privacy-date']) {
+    check(`index.html leaves #${id} for the app to fill`, html.includes(`<span id="${id}"></span>`));
+  }
+}
+
 console.log('\nwizard: every source file parses');
 
 // security.txt (RFC 9116), published on both sites from one file. Its Expires
