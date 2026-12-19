@@ -28,4 +28,16 @@ ext {
     // Shared by @capacitor/push-notifications and by :app, which extends
     // the plugin's MessagingService for content-free push wake-ups.
     firebaseMessagingVersion = '24.1.0'
+    // CameraX, for the QR scanner plugin, which reads these four (5.0.0).
+    // Its default, 1.1.0, carries native code aligned for 4 KB memory pages,
+    // and Google Play refuses an app whose 64-bit native code is not aligned
+    // for 16 KB; it said so only when the 5.0.0 AAB was uploaded. 1.4.0 is
+    // the first 16 KB-aligned release (measured: 1.3.4 is 4 KB). Only the
+    // plugin's startScan() camera preview uses CameraX; the app calls scan(),
+    // Google's code scanner, so none of it runs. The release build checks the
+    // alignment. Keep the four equal: CameraX's artifacts must match.
+    androidxCameraCamera2Version = '1.4.2'
+    androidxCameraCoreVersion = '1.4.2'
+    androidxCameraLifecycleVersion = '1.4.2'
+    androidxCameraViewVersion = '1.4.2'
 }
